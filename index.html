@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Masha’s Little Helper</title>
+<meta name="theme-color" content="#f3edfc">
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="puppy.svg"><link rel="apple-touch-icon" href="180.png">
+<style>
+*{box-sizing:border-box}body{--paper:#fffaff;--ink:#513965;--soft:#725987;--lav:#e5d7f6;--accent:#8056ac;--bg:#f3edfc;margin:0;color:var(--ink);background:radial-gradient(ellipse at 50% 35%,var(--paper),transparent 68%),var(--bg);font:16px/1.45 'Trebuchet MS',Arial,sans-serif}
+body.dark{color-scheme:dark;--paper:#352944;--ink:#f6eeff;--soft:#d5c1e9;--lav:#514067;--accent:#bb95e3;--bg:#241b32}
+main{width:min(100%,480px);margin:auto;text-align:center;min-height:100svh;padding:max(14px,env(safe-area-inset-top)) 18px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+header,nav,.controls,label,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{font-weight:bold;font-size:clamp(16px,5vw,20px);padding-left:6px}
+button,input,select{font:inherit;color:inherit;border:none;border-radius:20px;background:var(--paper);min-height:46px;min-width:46px;cursor:pointer;touch-action:manipulation}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:bold;border-radius:50px;padding:0 12px}
+button:active{transform:scale(.96)}button:focus-visible{outline:3px solid var(--accent)}
+svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dial{position:relative;width:min(78vw,40svh,332px);min-width:205px;aspect-ratio:1;margin:0 auto 24px;display:grid;place-content:center;justify-items:center;container-type:inline-size}
+.ring{position:absolute;inset:0;width:100%;height:100%;z-index:0;filter:drop-shadow(0 10px 18px #71479112)}
+.dial>*:not(.ring){position:relative}
+#dog{padding:0;background:none;width:36cqw;height:34cqw;animation:bob 4s ease-in-out infinite}
+#dog svg{width:100%;height:100%;stroke:none}
+@keyframes bob{50%{transform:translateY(-3px) rotate(4deg)}}
+@media(prefers-reduced-motion:reduce){#dog{animation:none}}
+time{font:600 19cqw/1.15 Arial;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+small,p,nav{color:var(--soft)}small{font-size:max(13px,5cqw)}
+.stars{position:absolute;inset:0;pointer-events:none;color:#b292d7;font-size:27px}
+.stars i{position:absolute;font-style:normal}
+section{position:relative}h1{font-size:clamp(21px,6vw,27px);margin:0;letter-spacing:-.5px}
+p{margin:6px auto 0;max-width:330px;font-size:15px}
+.controls{justify-content:center;gap:12px;margin:0 auto 10px}
+.controls button{height:54px;min-width:54px;box-shadow:0 5px 15px #532b7810}
+.primary{padding:0 25px;background:var(--accent);color:var(--paper)}
+#start{min-width:138px;font-size:18px}
+nav{border-top:1px solid var(--lav);padding-top:14px;gap:2px}
+nav button{background:none;flex:1;flex-direction:column;border-radius:20px;padding:12px 0;font-size:13px;font-weight:500;gap:5px}
+nav button[aria-pressed=true]{background:var(--lav);font-weight:bold;color:var(--ink)}
+nav svg{width:26px;height:26px}
+dialog{background:var(--paper);color:inherit;border:0;border-radius:28px;padding:22px;width:min(380px,94vw);max-height:90svh}
+dialog::backdrop{background:#29193966}
+h2{margin:0}label{margin:12px 0}input,select,.line button:not(.primary),#later{background:var(--lav);padding:8px 14px}input{width:85px}input[type=checkbox]{min-width:24px;width:24px;min-height:24px;accent-color:var(--accent)}
+details{margin:18px 0}summary{cursor:pointer}dialog p{font-size:14px}
+[hidden]{display:none!important}
+@media(max-height:650px){main{gap:9px;padding-top:7px;padding-bottom:7px}.dial{margin-bottom:10px}nav{padding-top:6px}}
+</style>
+<main>
+<header><span>✦  Masha’s Little Helper</span><button id="settings" aria-label="Settings"></button></header>
+<section>
+<div class="stars"><i style="left:3%;top:14%">✦</i><i style="right:3%;top:31%">✧</i><i style="right:10%;top:4%;color:#e5b574">✦</i><i style="left:7%;top:60%;color:#e5b574">✧</i><i style="right:7%;top:64%">✦</i></div>
+<div class="dial">
+<svg class="ring" viewBox="0 0 240 240"><circle cx="120" cy="120" r="113" fill="var(--paper)" stroke="var(--lav)" stroke-width="8"/><circle id="progress" cx="120" cy="120" r="113" stroke="#ae88d5" stroke-width="8" pathLength="100" stroke-dasharray="100" transform="rotate(-90 120 120)"/></svg>
+<button id="dog" aria-label="Pet your puppy"><svg viewBox="0 0 120 120"><use href="puppy.svg#puppy"/></svg></button>
+<time id="clock"></time><small id="caption"></small></div>
+<div aria-live="polite"><h1 id="heading"></h1><p id="message"></p></div>
+</section>
+<div><div class="controls"><button id="reset" aria-label="Reset timer"></button><button class="primary" id="start"></button><button id="sound"></button></div>
+<button hidden id="later">Give me 5 more minutes</button></div>
+<nav aria-label="Activities"><button>Gaming</button><button>Studying</button><button>Break</button><button>My puppy</button></nav>
+</main>
+<dialog id="prefs"><form id="form"><h2>Settings</h2>
+<label>Gaming · min<input type="number" min="1" max="99" required></label>
+<label>Studying · min<input type="number" min="1" max="99" required></label>
+<label>Break · sec<input type="number" min="5" max="900" required></label>
+<div class="line"><select aria-label="Sound" id="tone"><option>Bell</option><option>Bubble</option><option>Chirp</option></select><button type="button" id="test">Try sound</button></div>
+<label>Dark theme<input type="checkbox" id="night"></label>
+<label>Keep screen on while running<input type="checkbox" id="awake"></label>
+<p id="note">Keep this window visible. Sound may be delayed when the screen locks or the app is in the background.</p>
+<details><summary>Add to Home Screen</summary><p>Android · Open in Chrome, tap ⋮ → Add to Home screen → Install or Create shortcut.</p><p>iPhone · Open in Safari, tap Share → Add to Home Screen → Add.</p></details>
+<p>New times apply after reset or at the next round.</p><br>
+<div class="line"><button type="button" id="cancel">Cancel</button><button class="primary">Save</button></div></form></dialog>
+<dialog id="pet"><form method="dialog"><h2>My puppy</h2><label>Call me<input style="width:60%" id="name" maxlength="16" required></label><p>Tap my nose whenever you need a little company.</p><br><div class="line"><button id="cuddle" type="button">Pet me ♡</button><button class="primary">Done</button></div></form></dialog>
+<script src="app.js"></script></html>

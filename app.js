@@ -106,3 +106,24 @@ document.addEventListener('visibilitychange',()=>{tick();wake()})
 window.addEventListener('pageshow',tick)
 update();setInterval(tick,250)
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('./sw.js')
+
+
+// Load analytics only on the published mashas-little-helper site.
+if (location.origin === "https://veronello.github.io" &&
+    location.pathname.startsWith("/mashas-little-helper/") &&
+    navigator.doNotTrack !== "1" && !navigator.globalPrivacyControl) {
+  const tracker = document.createElement("script");
+  tracker.src = "https://cloud.umami.is/script.js";
+  tracker.dataset.websiteId = "01108e2f-4e1e-4a2e-9895-bd313fab2e86";
+  tracker.dataset.excludeSearch = "true";
+  tracker.dataset.excludeHash = "true";
+  tracker.dataset.doNotTrack = "true";
+  tracker.referrerPolicy = "no-referrer";
+  // Count project visits without reporting exercises, timer state or referrers.
+  window.projectPageview = (type, payload) => {
+    if (type !== "event" || payload.name) return false;
+    return { ...payload, url: "/mashas-little-helper/", title: "Masha’s Little Helper", referrer: "" };
+  };
+  tracker.dataset.beforeSend = "projectPageview";
+  document.head.appendChild(tracker);
+}

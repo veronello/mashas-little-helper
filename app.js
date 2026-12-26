@@ -12,14 +12,17 @@ const paths=[
 const icon=i=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[i]+'" '+(i===8?'fill="currentColor"':i===9?'stroke-width="4"':'')+'/></svg>'
 const tabs=[...document.querySelectorAll('nav button')]
 tabs.forEach((b,i)=>{b.innerHTML=icon(i)+b.textContent;b.onclick=()=>{
- if(i===3){$('name').value=s.name;$('pet').showModal()}
+ if(i===3)openPet()
  else if(i!==s.mode){if(i!==2)s.focus=i;setMode(i)}
 }})
 $('settings').innerHTML=icon(4)
 $('reset').innerHTML=icon(5)
 const key='little-helper-v1'
-let s={mode:0,focus:0,times:[20,25,20],tone:0,sound:true,name:'Mochi',awake:true,dark:false,end:0,total:1200000,left:1200000,done:false}
+let s={mode:0,focus:0,times:[20,25,20],tone:0,sound:true,animal:'puppy',awake:true,dark:false,end:0,total:1200000,left:1200000,done:false}
 try{Object.assign(s,JSON.parse(localStorage.getItem(key)))}catch{}
+const defaults={puppy:'Барсучок',cat:'Ириска'}
+s.names??={...defaults,puppy:s.name&&s.name!=='Mochi'?s.name:defaults.puppy}
+delete s.name
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
 let context,lock,busy=false
 function enable(){
@@ -41,7 +44,7 @@ async function wake(){
  try{lock=await navigator.wakeLock.request('screen')
  lock.onrelease=()=>{lock=null}
  if(!s.end||!s.awake)await lock.release()
- }catch{$('note').textContent='Could not keep the screen on. Keep this page visible for timely sounds.'}
+ }catch{$('note').textContent='Не удалось оставить экран включённым. Следи, чтобы он не погас во время отсчёта.'}
  finally{busy=false}
 }
 function setMode(mode,run=false,extra=0){
@@ -50,15 +53,15 @@ function setMode(mode,run=false,extra=0){
  update()
 }
 function update(){
- save();wake();document.body.classList.toggle('dark',s.dark)
+ $('dog').querySelectorAll('use').forEach(el=>el.setAttribute('display',el.getAttribute('href').endsWith('#'+s.animal)?'inline':'none'));save();wake();document.body.classList.toggle('dark',s.dark)
  $('sound').innerHTML=icon(s.sound?6:7)
- $('sound').setAttribute('aria-label',s.sound?'Mute':'Unmute')
+ $('sound').setAttribute('aria-label',s.sound?'Выключить звук':'Включить звук')
  tabs.slice(0,3).forEach((b,i)=>b.setAttribute('aria-pressed',s.mode===i))
  const rest=s.mode===2
- $('start').innerHTML=icon(s.end?9:8)+(s.end?'Pause':s.done?'Continue':s.left<s.total?'Resume':'Start')
- $('caption').textContent=s.done?'break complete':rest?'of your break':'until your next break'
- $('heading').textContent=s.done?'Welcome back, Masha!':['Enjoy your game, Masha!','You’ve got this, Masha!','Time for a little break!'][s.mode]
- $('message').textContent=s.done?'Ready for another round?':rest?'Go find a cloud. I’ll guard the screen ♡':s.end?'I’ll remind you when it’s time to rest ♡':s.left<s.total?'I’ll wait right here ♡':'Tap Start and I’ll watch the clock ♡'
+ $('start').innerHTML=icon(s.end?9:8)+(s.end?'Пауза':s.done?'Дальше':s.left<s.total?'Продолжить':'Start')
+ $('caption').textContent=s.done?'перерыв окончен':rest?'до конца перерыва':'до перерыва'
+ $('heading').textContent=s.done?'С возвращением, Маша!':['Удачной игры, Маша!','Маша, всё получится!','Пора передохнуть!'][s.mode]
+ $('message').textContent=s.done?'Ещё один раунд?':rest?'Посмотри в окно, а я посторожу экран ♡':s.end?'Я напомню, когда пора отдохнуть ♡':s.left<s.total?'Я подожду здесь ♡':'Жми Start, а я прослежу за временем ♡'
  $('later').hidden=!rest||s.done
  tick()
 }
@@ -84,11 +87,41 @@ $('start').onclick=()=>{
 $('reset').onclick=()=>setMode(s.mode)
 $('later').onclick=()=>{enable();setMode(s.focus,true,300000)}
 $('sound').onclick=()=>{enable();s.sound=!s.sound;if(s.sound)ping();update()}
-let n=0
-function pat(){return s.name+[' loves you! ♡',' says woof!',' would like a biscuit.',' is wagging like crazy!'][n++%4]}
-$('dog').onclick=()=>{$('message').textContent=pat()}
-$('cuddle').onclick=()=>document.querySelector('#pet p').textContent=pat()
-$('pet').querySelector('form').onsubmit=()=>{s.name=$('name').value.trim()||'Mochi';save();$('dog').click()}
+let n=0, draft, chosen
+const reactions={
+ puppy:['Гав! Ещё за ушком, пожалуйста ♡','Хвост виляет быстрее секундной стрелки!','Я за печенькой. Тебе принести?'],
+ cat:['Мур-р-р… Вот так, за ушком ♡','На клавиатуре теплее. Можно я тут полежу?','Я не сплю, я считаю секунды. Мур!']
+}
+$('dog').onclick=()=>{
+ const lines=reactions[s.animal]
+ $('message').textContent=s.names[s.animal]+' — '+lines[n++%lines.length]
+}
+function showName(){
+ $('name').value=draft[chosen]
+ $('name').placeholder=defaults[chosen]
+}
+function openPet(){
+ draft={...s.names}
+ chosen=s.animal
+ document.querySelector('input[value="'+chosen+'"]').checked=true
+ showName()
+ $('pet').showModal()
+}
+function rememberName(){draft[chosen]=$('name').value.trim()||defaults[chosen]}
+document.querySelectorAll('[name=animal]').forEach(r=>r.onchange=()=>{
+ rememberName()
+ chosen=r.value
+ showName()
+})
+$('cancelPet').onclick=()=>$('pet').close()
+$('pet').querySelector('form').onsubmit=()=>{
+ rememberName()
+ s.names=draft
+ s.animal=chosen
+ n=0
+ update()
+ $('dog').click()
+}
 const fields=document.querySelectorAll('input[type=number]')
 $('settings').onclick=()=>{
  fields.forEach((f,i)=>f.value=s.times[i]);$('night').checked=s.dark;$('awake').checked=s.awake

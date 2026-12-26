@@ -1,6 +1,6 @@
-const cache='mashas-little-helper-v2'
+const cache='mashas-little-helper-v3'
 self.oninstall=e=>e.waitUntil(caches.open(cache).then(c=>c.addAll(['./','index.html','app.js','puppy.svg','app.webmanifest','180.png','192.png','512.png','mask.png'])))
-self.onactivate=e=>e.waitUntil(Promise.all([caches.delete('mashas-little-helper-v1'),self.clients.claim()]))
+self.onactivate=e=>e.waitUntil(Promise.all([caches.delete('mashas-little-helper-v1'),caches.delete('mashas-little-helper-v2'),self.clients.claim()]))
 self.onfetch=e=>{
  if(e.request.method==='GET'&&e.request.url.startsWith(self.registration.scope))
  e.respondWith(caches.open(cache).then(async c=>await c.match(e.request,{ignoreSearch:true})||fetch(e.request)))

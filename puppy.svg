@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-<rect width="120" height="120" fill="#efe6fc"/>
+<rect width="120" height="120" fill="#def5e6"/>
 <g id="puppy" fill="#603d38">
 <path fill="#ae7354" d="M47 29Q20 11 6 59Q0 91 30 81L90 81Q120 91 114 59Q100 11 73 29"/>
 <path fill="#f3bd85" d="M60 19C30 19 27 42 21 62Q12 102 60 102Q108 102 99 62C93 42 90 19 60 19"/>
@@ -10,4 +10,13 @@
 <path fill="#fa8b90" stroke="#603d38" stroke-width="2.5" d="M52 80C52 100 68 100 68 80L60 77Z"/>
 <path fill="#fff1d7" stroke="#603d38" stroke-width="3" stroke-linecap="round" d="M45 77Q51 86 60 76Q69 86 75 77"/>
 <g fill="#ed967c"><ellipse cx="32" cy="68" rx="6" ry="3"/><ellipse cx="88" cy="68" rx="6" ry="3"/></g>
+</g><g id="cat" fill="#53413c">
+<path fill="#d59457" d="M18 57L14 17Q14 8 24 14L46 29Q60 25 74 29L96 14Q106 8 106 17L102 57C126 121 -6 121 18 57Z"/>
+<path fill="#ffc0ad" d="M23 25L38 35 25 46ZM97 25L82 35 95 46Z"/>
+<path fill="#a9693e" d="M54 28Q60 50 66 28M40 31Q52 48 49 28M80 31Q68 48 71 28"/>
+<path fill="#fff3df" d="M60 45Q53 64 36 68Q11 86 43 101Q60 107 77 101Q109 86 84 68Q67 64 60 45"/>
+<circle cx="39" cy="58" r="6"/><circle cx="81" cy="58" r="6"/>
+<g fill="white"><circle cx="37" cy="56" r="2"/><circle cx="79" cy="56" r="2"/></g>
+<path fill="#d87e79" d="M54 70Q60 67 66 70L60 77Z"/>
+<path stroke="#634943" stroke-width="2.6" fill="none" stroke-linecap="round" d="M49 78Q54 85 60 77Q66 85 71 78M30 74L6 70M30 80L8 85M90 74L114 70M90 80L112 85"/>
 </g></svg>

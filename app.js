@@ -20,8 +20,14 @@ $('reset').innerHTML=icon(5)
 const key='little-helper-v1'
 let s={mode:0,focus:0,times:[20,25,20],tone:0,sound:true,animal:'puppy',awake:true,dark:false,end:0,total:1200000,left:1200000,done:false}
 try{Object.assign(s,JSON.parse(localStorage.getItem(key)))}catch{}
-const defaults={puppy:'Барсучок',cat:'Ириска'}
+const defaults={puppy:'Ириска',badger:'Барсучок'}
 s.names??={...defaults,puppy:s.name&&s.name!=='Mochi'?s.name:defaults.puppy}
+if(!s.names.badger){
+ if(s.names.puppy==='Барсучок')s.names.puppy=defaults.puppy
+ s.names.badger=defaults.badger
+}
+delete s.names.cat
+if(s.animal!=='badger')s.animal='puppy'
 delete s.name
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
 let context,lock,busy=false
@@ -90,7 +96,7 @@ $('sound').onclick=()=>{enable();s.sound=!s.sound;if(s.sound)ping();update()}
 let n=0, draft, chosen
 const reactions={
  puppy:['Гав! Ещё за ушком, пожалуйста ♡','Хвост виляет быстрее секундной стрелки!','Я за печенькой. Тебе принести?'],
- cat:['Мур-р-р… Вот так, за ушком ♡','На клавиатуре теплее. Можно я тут полежу?','Я не сплю, я считаю секунды. Мур!']
+ badger:['Почеши мне за ушком, и я покажу тебе свою норку ♡','У меня в норке есть комната для перерывов!','Полоски на месте? Тогда я готов!']
 }
 $('dog').onclick=()=>{
  const lines=reactions[s.animal]

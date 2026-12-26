@@ -58,7 +58,7 @@ fieldset svg{width:80px;height:80px;stroke:none}
 <div class="stars"><i style="left:3%;top:14%">✦</i><i style="right:3%;top:31%">✧</i><i style="right:10%;top:4%;color:#e5b574">✦</i><i style="left:7%;top:60%;color:#e5b574">✧</i><i style="right:7%;top:64%">✦</i></div>
 <div class="dial">
 <svg class="ring" viewBox="0 0 240 240"><circle cx="120" cy="120" r="113" fill="var(--paper)" stroke="var(--lav)" stroke-width="8"/><circle id="progress" cx="120" cy="120" r="113" stroke="#72bf99" stroke-width="8" pathLength="100" stroke-dasharray="100" transform="rotate(-90 120 120)"/></svg>
-<button id="dog" aria-label="Погладить зверька"><svg viewBox="0 0 120 120"><use href="puppy.svg#puppy"/><use href="puppy.svg#cat" display="none"/></svg></button>
+<button id="dog" aria-label="Погладить зверька"><svg viewBox="0 0 120 120"><use href="puppy.svg#puppy"/><use href="puppy.svg#badger" display="none"/></svg></button>
 <time id="clock"></time><small id="caption"></small></div>
 <div aria-live="polite"><h1 id="heading"></h1><p id="message"></p></div>
 </section>
@@ -80,7 +80,7 @@ fieldset svg{width:80px;height:80px;stroke:none}
 <div class="line"><button type="button" id="cancel">Отмена</button><button class="primary">Сохранить</button></div></form></dialog>
 <dialog id="pet"><form method="dialog"><h2>Мой зверёк</h2><fieldset><legend>Выбери зверька</legend>
 <label><input type="radio" name="animal" value="puppy"><svg viewBox="0 0 120 120"><use href="puppy.svg#puppy"/></svg>Собачка</label>
-<label><input type="radio" name="animal" value="cat"><svg viewBox="0 0 120 120"><use href="puppy.svg#cat"/></svg>Кошечка</label>
-</fieldset><label>Кличка<input style="width:66%" id="name" maxlength="16" placeholder="Барсучок"></label>
+<label><input type="radio" name="animal" value="badger"><svg viewBox="0 0 120 120"><use href="puppy.svg#badger"/></svg>Барсучок</label>
+</fieldset><label>Кличка<input style="width:66%" id="name" maxlength="16" placeholder="Ириска"></label>
 <p>На главном экране нажми на носик, чтобы меня погладить ♡</p><br><div class="line"><button id="cancelPet" type="button">Отмена</button><button class="primary">Готово</button></div></form></dialog>
 <script src="app.js"></script></html>
